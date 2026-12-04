@@ -13,6 +13,6 @@ COPY . .
 RUN useradd -m appuser && chown -R appuser:appuser /app
 USER appuser
 
-EXPOSE 5000
+EXPOSE 8000
 
 CMD ["uvicorn", "app.main:app", "--reload"]
