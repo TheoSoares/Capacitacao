@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "./styles/design-system.css";
+@keyframes question-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-fade {
+  animation: question-fade-in 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-fade { animation: none; }
+}
+
+/* ===== Modo escuro =====
+   A classe "dark" fica em <html> (ver utils/theme.js). Em vez de mexer em cada tela,
+   trocamos aqui as cores das classes que o app já usa. Texto branco (text-white) não muda,
+   por isso os botões roxos continuam iguais. */
+.dark {
+  color-scheme: dark;
+
+  --color-gray-50: var(--ss-card);
+  --color-gray-100: var(--ss-track);
+  --color-gray-200: var(--ss-border);
+  --color-gray-300: #56505f;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: var(--ss-muted);
+  --color-gray-600: var(--ss-secondary);
+  --color-gray-700: var(--ss-text);
+  --color-gray-800: var(--ss-text);
+  --color-gray-900: var(--ss-text);
+
+  --color-slate-100: var(--ss-subtle);
+  --color-slate-200: var(--ss-border);
+  --color-slate-300: #475569;
+  --color-slate-500: var(--ss-muted);
+  --color-slate-600: var(--ss-secondary);
+  --color-slate-800: var(--ss-text);
+
+  --color-red-50: #2a1215;
+  --color-red-100: #3b1a1d;
+  --color-red-200: #7f1d1d;
+  --color-red-400: #f87171;
+  --color-red-600: #fca5a5;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+
+  --color-green-50: #0f2a1c;
+  --color-green-300: #166534;
+  --color-green-700: #86efac;
+  --color-green-800: #bbf7d0;
+
+  --color-amber-50: #2a2008;
+  --color-amber-100: #3b2f0c;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+
+  --color-emerald-50: #0b2a22;
+  --color-emerald-200: #065f46;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+
+  --color-blue-50: #14213d;
+  --color-yellow-50: #2a2408;
+}
+
+/* Fundos brancos viram a superfície escura; os roxos claros viram roxos escuros. */
+.dark .bg-white { background-color: var(--ss-card); }
+.dark .bg-white\/90 { background-color: color-mix(in srgb, var(--ss-card) 90%, transparent); }
+.dark .bg-purple-50 { background-color: var(--ss-accent-soft); }
+.dark .bg-purple-100 { background-color: var(--ss-accent-soft); }
+.dark .border-purple-100 { border-color: var(--ss-accent-border); }
+.dark .border-purple-200 { border-color: var(--ss-accent-border); }
+.dark .text-purple-700,
+.dark .text-purple-800,
+.dark .text-purple-900 { color: var(--ss-accent-text); }
+.dark .hover\:bg-purple-50:hover { background-color: var(--ss-accent-soft); }
+.dark .hover\:bg-purple-100:hover { background-color: var(--ss-accent-soft); }
+.dark .disabled\:bg-purple-300:disabled { background-color: #4c2a7a; }
+.dark .focus\:ring-purple-100:focus { --tw-ring-color: #4c2a7a; }

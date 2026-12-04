@@ -1,0 +1,99 @@
+/* Shared visual foundation. The learning pages are the reference for every route. */
+:root {
+  --ss-width: 900px;
+  --ss-gutter: clamp(16px, 4vw, 32px);
+  --ss-radius: 16px;
+  --ss-bg: #faf9fc;
+  --ss-card: #ffffff;
+  --ss-subtle: #f7f5fa;
+  --ss-border: #e8e3ee;
+  --ss-track: #e8e3ee;
+  --ss-text: #20202a;
+  --ss-muted: #666575;
+  --ss-secondary: #514e60;
+  --ss-accent: #6b21a8;
+  --ss-accent-hover: #581c87;
+  --ss-accent-text: #6b21a8;
+  --ss-accent-soft: #f3e8ff;
+  --ss-accent-border: #dbc4ed;
+  --ss-focus: #9333ea;
+  --ss-chart-accent: #7e22ce;
+  --ss-success: #166534;
+  --ss-success-bg: #f0fdf4;
+  --ss-error: #991b1b;
+  --ss-error-bg: #fef2f2;
+  /* Existing learning components consume aliases, not a second palette. */
+  --ls-bg: var(--ss-bg); --ls-card: var(--ss-card); --ls-subtle: var(--ss-subtle);
+  --ls-border: var(--ss-border); --ls-text: var(--ss-text); --ls-muted: var(--ss-muted);
+  --ls-accent: var(--ss-accent); --ls-accent-text: var(--ss-accent-text); --ls-accent-soft: var(--ss-accent-soft);
+  --ls-focus: var(--ss-focus); --ls-success: var(--ss-success); --ls-success-bg: var(--ss-success-bg);
+  --ls-error: var(--ss-error); --ls-error-bg: var(--ss-error-bg);
+}
+.dark {
+  --ss-bg: #121212;
+  --ss-card: #1b1a20;
+  --ss-subtle: #24222b;
+  --ss-border: #38343f;
+  --ss-track: #38343f;
+  --ss-text: #f5f3f8;
+  --ss-muted: #bbb4c5;
+  --ss-secondary: #d0c9da;
+  --ss-accent: #7e22ce;
+  --ss-accent-hover: #9333ea;
+  --ss-accent-text: #d8b4fe;
+  --ss-accent-soft: #302044;
+  --ss-accent-border: #5b3a8c;
+  --ss-focus: #c084fc;
+  --ss-chart-accent: #c084fc;
+  --ss-success: #86efac;
+  --ss-success-bg: #132c21;
+  --ss-error: #fca5a5;
+  --ss-error-bg: #361c21;
+}
+html, body, #root { min-height: 100%; background: var(--ss-bg); color: var(--ss-text); }
+body { margin: 0; }
+.ss-page { min-height: 100vh; background: var(--ss-bg); color: var(--ss-text); }
+.ss-container { width: 100%; max-width: var(--ss-width); margin-inline: auto; padding-inline: var(--ss-gutter); box-sizing: border-box; min-width: 0; }
+.ss-main { padding-top: 30px; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+.ss-header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 62px; gap: 12px; border-bottom: 1px solid var(--ss-border); }
+.ss-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ss-text); font-weight: 700; font-size: 1rem; }
+.ss-brand-mark { color: var(--ss-accent-text); font-size: 1.2rem; }
+.ss-header-action { color: var(--ss-accent-text); font-size: .875rem; padding: 10px 0 10px 12px; }
+.ss-title { font-size: clamp(1.65rem, 5vw, 2rem); line-height: 1.2; font-weight: 700; color: var(--ss-text); }
+.ss-card { background: var(--ss-card); border: 1px solid var(--ss-border); border-radius: var(--ss-radius); min-width: 0; overflow-wrap: anywhere; }
+.ss-card-link:hover { border-color: var(--ss-focus); }
+.ss-accent-panel { border-color: var(--ss-accent-border); }
+.ss-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px; background: var(--ss-accent-soft); color: var(--ss-accent-text); }
+.ss-action { display: inline-flex; justify-content: center; align-items: center; gap: 6px; min-height: 42px; padding: 10px 14px; border: 1px solid transparent; border-radius: 9px; font-weight: 600; font-size: .875rem; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.ss-action-primary { background: var(--ss-accent); color: white; }
+.ss-action-primary:hover:not(:disabled) { background: var(--ss-accent-hover); }
+.ss-action-secondary { background: var(--ss-card); color: var(--ss-accent-text); border-color: var(--ss-border); }
+.ss-action-secondary:hover:not(:disabled) { border-color: var(--ss-focus); }
+.ss-action-ghost { color: var(--ss-muted); }
+.ss-action-ghost:hover:not(:disabled) { background: var(--ss-subtle); }
+.ss-action:disabled { opacity: .5; cursor: not-allowed; }
+.ss-field { border: 1px solid var(--ss-border); background: var(--ss-subtle); color: var(--ss-text); border-radius: 9px; min-height: 44px; }
+.ss-field::placeholder { color: var(--ss-muted); }
+.ss-option { background: var(--ss-card); border: 1px solid var(--ss-border); border-radius: 10px; min-width: 0; min-height: 48px; }
+.ss-option.is-selected, .ss-option:has(input:checked) { border-color: var(--ss-focus); background: var(--ss-accent-soft); }
+.ss-option:hover:not(:disabled), .ss-option:focus-within { border-color: var(--ss-focus); }
+.ss-nav { position: fixed; z-index: 20; inset: auto 0 0; background: var(--ss-bg); border-top: 1px solid var(--ss-border); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.ss-nav-list { display: flex; list-style: none; }
+.ss-nav-link { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 3px; color: var(--ss-muted); font-size: .75rem; min-height: 56px; }
+.ss-nav-link.is-active { color: var(--ss-accent-text); font-weight: 700; }
+.ss-nav-link.is-active svg { background: var(--ss-accent-soft); border-radius: 5px; outline: 4px solid var(--ss-accent-soft); }
+:where(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
+:where(input[type=radio],input[type=checkbox]) { accent-color: var(--ss-accent); }
+@media (max-width: 560px) { .ss-main { padding-top: 24px; } .ss-nav-list { padding-inline: 8px; } .ss-nav-link { font-size: .7rem; } }
+@media (prefers-reduced-motion: reduce) { .ss-action { transition: none; } }
+
+/* Legacy progress and form components share the learning palette. */
+.ss-progress-track { width: 100%; height: 7px; border-radius: 99px; overflow: hidden; background: var(--ss-track); }
+.ss-progress-fill { height: 100%; border-radius: 99px; background: var(--ss-accent); transition: width .15s ease; }
+.ss-field-error { border-color: var(--ss-error); }
+.ss-field:focus-visible { border-color: var(--ss-focus); }
+.ss-action, .ss-header-action, .ss-nav-link { cursor: pointer; }
+.ss-action:disabled { cursor: not-allowed; }
+.ss-option:has(input:not(:disabled)) { cursor: pointer; }
+.ss-card:focus-visible, .lp-path-card:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ss-progress-fill { transition: none; } }
